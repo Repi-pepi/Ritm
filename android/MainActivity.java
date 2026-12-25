@@ -52,6 +52,12 @@ public final class MainActivity extends Activity {
     }
 
     public final class Bridge {
+        @JavascriptInterface public boolean openUpdate(String tag) {
+            if (tag == null || !tag.matches("v?\\d{1,8}\\.\\d{1,8}(?:\\.\\d{1,8})?")) return false;
+            Uri url = Uri.parse("https://github.com/Repi-pepi/Ritm/releases/download/" + tag + "/Ritm.apk");
+            runOnUiThread(() -> startActivity(new Intent(Intent.ACTION_VIEW, url)));
+            return true;
+        }
         @JavascriptInterface public void exactAlarmAccess() {
             runOnUiThread(() -> {
                 if (Build.VERSION.SDK_INT >= 31 && !getSystemService(AlarmManager.class).canScheduleExactAlarms()) {

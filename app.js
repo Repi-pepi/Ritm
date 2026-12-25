@@ -43,7 +43,8 @@ const release = document.documentElement.dataset.release;
 const versionView = $('versionView');
 const versionArchive = $('versionArchive');
 const releases = [
-  [release, 'Настройки уведомлений и полноэкранный будильник'],
+  [release, 'Проверка обновлений на GitHub'],
+  ['1.9', 'Настройки уведомлений и полноэкранный будильник'],
   ['1.8', 'Рабочие режимы прошлых выпусков'],
   ['1.7', 'Меню в трее Windows и новое ядро'],
   ['1.6', 'Аккаунты, устройства и синхронизация'],
@@ -111,42 +112,93 @@ async function readInstalledVersion() {
   return release;
 }
 
+function versionParts(value) {
+  const match = /^v?(\d{1,8})\.(\d{1,8})(?:\.(\d{1,8}))?$/.exec(value);
+  if (!match) throw new Error('Invalid release version');
+  return [Number(match[1]), Number(match[2]), Number(match[3] || 0)];
+}
+
+function isNewer(candidate, installed) {
+  const current = versionParts(installed);
+  const next = versionParts(candidate);
+  const firstDifference = next.findIndex((component, index) => component !== current[index]);
+  return firstDifference !== -1 && next[firstDifference] > current[firstDifference];
+}
+
+const releaseApi = 'https://api.github.com/repos/Repi-pepi/Ritm/releases/latest';
+const downloadUpdate = $('downloadUpdate');
+const checkVersion = $('checkVersion');
+let offeredTag;
+let checkId = 0;
+
 async function refreshVersion(check) {
   const status = $('versionStatus');
+  const requestId = check ? ++checkId : checkId;
   if (check) {
     $('chooseVersion').hidden = false;
-    if (viewedRelease !== release) {
-      status.textContent = 'Включён режим ' + viewedRelease + '. Новейшая доступная версия — ' + release + '.';
-      return;
-    }
-    status.textContent = 'Проверяем установленную сборку…';
+    downloadUpdate.hidden = true;
+    offeredTag = undefined;
+    checkVersion.disabled = true;
+    status.textContent = 'Проверяем обновления на GitHub…';
   }
   try {
     installedRelease = await readInstalledVersion();
     $('settingsVersion').textContent = installedRelease + ' ›';
     if (viewedRelease === release) $('installedVersion').textContent = installedRelease;
-    if (check && viewedRelease === release) {
-      const matches = installedRelease.replace(/\.0$/, '') === release;
-      status.textContent = matches
-        ? 'У вас новейшая версия из доступных в приложении.'
-        : 'Версия приложения отличается от версии встроенного интерфейса.';
+    if (!check) return;
+    const latest = native?.cloudRequest ? await cloud.latestRelease()
+      : desktop?.latestRelease ? await desktop.latestRelease()
+      : await fetch(releaseApi, { signal: AbortSignal.timeout(12000) }).then(response => {
+        if (!response.ok) throw new Error('GitHub request failed');
+        return response.json();
+      });
+    if (requestId !== checkId) return;
+    const tag = latest.tag_name;
+    const platformFile = native ? 'Ritm.apk' : 'Ritm-Windows.zip';
+    const mode = viewedRelease === release ? '' : 'Открыт режим ' + viewedRelease + '. ';
+    if (!isNewer(tag, installedRelease)) {
+      status.textContent = mode + 'Обновлений на GitHub нет. Установлена версия ' + installedRelease + '.';
+    } else if (latest.assets?.some(asset => asset.name === platformFile && asset.state === 'uploaded')) {
+      offeredTag = tag;
+      downloadUpdate.hidden = false;
+      status.textContent = mode + 'Доступна версия ' + tag.replace(/^v/, '') + '.';
+    } else {
+      status.textContent = mode + 'Версия ' + tag.replace(/^v/, '') + ' вышла, файл для этого устройства ещё не опубликован.';
     }
   } catch {
-    if (check) status.textContent = 'Не удалось прочитать версию установленного приложения.';
+    if (check && requestId === checkId) status.textContent = 'Не удалось проверить обновления на GitHub. Попробуйте ещё раз.';
+  } finally {
+    if (check && requestId === checkId) checkVersion.disabled = false;
   }
 }
+
+downloadUpdate.onclick = async () => {
+  if (!offeredTag) return;
+  try {
+    if (native) {
+      if (!native.openUpdate(offeredTag)) throw new Error('Could not open browser');
+    } else if (desktop) {
+      if (!await desktop.openUpdate(offeredTag)) throw new Error('Could not open browser');
+    } else {
+      window.open('https://github.com/Repi-pepi/Ritm/releases/download/' + offeredTag + '/Ritm-Windows.zip', '_blank', 'noopener');
+    }
+  } catch {
+    $('versionStatus').textContent = 'Не удалось открыть скачивание. Попробуйте ещё раз.';
+  }
+};
 
 $('installedVersion').textContent = release;
 $('settingsVersion').textContent = release + ' ›';
 $('versionLink').onclick = () => {
   closeDialog(settings);
   $('versionStatus').textContent = '';
+  downloadUpdate.hidden = true;
   openDialog(versionView);
   if (viewedRelease === release) refreshVersion(false);
 };
 $('closeVersion').onclick = () => { closeDialog(versionView); openDialog(settings); };
 versionView.addEventListener('cancel', event => { event.preventDefault(); $('closeVersion').click(); });
-$('checkVersion').onclick = () => refreshVersion(true);
+checkVersion.onclick = () => refreshVersion(true);
 $('chooseVersion').onclick = () => {
   const list = $('releaseList');
   list.replaceChildren();

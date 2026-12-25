@@ -140,6 +140,20 @@ if (!app.requestSingleInstanceLock()) {
     tray.on('click', show);
     tray.on('balloon-click', show);
     ipcMain.handle('ritm:version', () => app.getVersion());
+    ipcMain.handle('ritm:latest-release', async event => {
+      if (event.sender !== window.webContents) throw new Error('Invalid sender');
+      const response = await fetch('https://api.github.com/repos/Repi-pepi/Ritm/releases/latest', {
+        signal: AbortSignal.timeout(12000)
+      });
+      if (!response.ok) throw new Error('GitHub request failed');
+      return response.json();
+    });
+    ipcMain.handle('ritm:open-update', async (event, tag) => {
+      if (event.sender !== window.webContents || typeof tag !== 'string'
+        || !/^v?\d{1,8}\.\d{1,8}(?:\.\d{1,8})?$/.test(tag)) return false;
+      await shell.openExternal('https://github.com/Repi-pepi/Ritm/releases/download/' + tag + '/Ritm-Windows.zip');
+      return true;
+    });
     ipcMain.on('ritm:tray-version', (event, level) => {
       if (event.sender !== window.webContents || !Number.isInteger(level) || level < 0 || level > 9) return;
       trayMenu.hide();

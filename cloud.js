@@ -277,6 +277,7 @@ if (typeof window !== 'undefined') window.createRitmCloud = function createRitmC
   $('loadDevices').onclick = devices;
 
   return {
+    latestRelease: () => request('https://api.github.com', '/repos/Repi-pepi/Ritm/releases/latest'),
     active: () => Boolean(session && state),
     changed(habits) { state.local = copy(habits); cache(); synchronize(); },
     start() {
