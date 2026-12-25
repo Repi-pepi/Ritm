@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="ru" data-release="1.9">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#161c19">
+<title>Ритм — трекер привычек</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5ef;color:#202922;font:16px system-ui,sans-serif}button,input,textarea{font:inherit}button{cursor:pointer}header{background:#161c19;color:#fff}.bar,main{max-width:970px;margin:auto;padding:20px 24px}.bar{display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{font-size:25px;font-weight:800;letter-spacing:-.06em}.brand span{color:#bcf778}.primary{border:0;border-radius:12px;background:#bcf778;color:#182512;padding:11px 16px;font-weight:750}.hero{padding:27px 0 20px;display:flex;align-items:end;justify-content:space-between;gap:16px}.date,.muted,small{color:#59675b}.hero h1{font-size:clamp(34px,7vw,60px);letter-spacing:-.08em;margin:4px 0}.progress{text-align:right;font-size:14px;min-width:105px}progress{width:100%;accent-color:#39773a}.layout{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}.panel{background:#fff;border:1px solid #dfe5da;border-radius:19px;padding:20px;min-width:0}.panel h2{margin:0 0 14px;font-size:18px}.item{display:flex;align-items:center;gap:10px;padding:12px 0;border-top:1px solid #edf0ea}.item button{flex:1;background:none;border:0;text-align:left;color:inherit;min-width:0;overflow-wrap:anywhere;padding:5px}.item input{width:21px;height:21px;accent-color:#39773a}.selected button{font-weight:750}.desc{white-space:pre-wrap;overflow-wrap:anywhere}.calhead{display:flex;justify-content:space-between;align-items:center;margin:15px 0}.ghost{border:1px solid #dfe5da;border-radius:9px;padding:6px 10px;background:#fff;color:#25382b}.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center}.day{display:grid;place-items:center;aspect-ratio:1;border-radius:8px;background:#f1f3ef;font-size:13px;font-weight:700}.day.done,.key.done{background:#c9ebbc;color:#205125}.day.missed,.key.missed{background:#f7d1cb;color:#842a24}.day.today{outline:2px solid #457353;outline-offset:-2px}.legend{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px;font-size:12px}.key{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px}.tools{display:flex;justify-content:space-between;gap:8px;align-items:center}.check{margin:12px 0;display:grid;gap:7px}.check input{accent-color:#39773a}.check label{overflow-wrap:anywhere}.check label input{margin-right:8px}dialog{border:1px solid #dfe5da;border-radius:18px;width:min(480px,calc(100% - 24px));max-height:90vh;padding:22px}dialog::backdrop{background:#14231ab0}form label{display:grid;gap:5px;margin:10px 0;font-weight:650}form input,textarea{width:100%;border:1px solid #b8c5b7;border-radius:8px;padding:8px;color:#182512;background:#fff}textarea{resize:vertical}.fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}.actions{display:flex;gap:8px;justify-content:end;margin-top:16px}.notice{padding:10px 12px;background:#e4eedc;border-radius:10px;margin-bottom:12px}.empty{margin:7px 0 0;color:#59675b}.edit{flex:none}.status{margin-top:5px;display:block}@media(max-width:650px){.layout{grid-template-columns:1fr}.bar,main{padding:15px}.hero{padding:15px 0}.panel{padding:16px}}
+:root{color-scheme:light;--bg:#f3f5ef;--surface:#fff;--text:#202922;--muted:#59675b;--border:#dfe5da;--soft:#f1f3ef;--accent:#39773a;--green:#c9ebbc;--green-text:#205125;--red:#f7d1cb;--red-text:#842a24}
+@media(prefers-color-scheme:dark){:root:not([data-theme]){color-scheme:dark;--bg:#151a17;--surface:#202722;--text:#edf4ec;--muted:#b3c0b3;--border:#3c493f;--soft:#2c362e;--accent:#a9e499;--green:#305b36;--green-text:#ddf6d5;--red:#643a38;--red-text:#ffd9d4}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#151a17;--surface:#202722;--text:#edf4ec;--muted:#b3c0b3;--border:#3c493f;--soft:#2c362e;--accent:#a9e499;--green:#305b36;--green-text:#ddf6d5;--red:#643a38;--red-text:#ffd9d4}
+body{background:var(--bg);color:var(--text);line-height:1.45}header{border-bottom:1px solid #344838}.bar-actions{display:flex;align-items:center;gap:8px}.settings-button{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:#27342b;color:#eff8ed;border:1px solid #45574a}.settings-button svg{width:20px;height:20px}.brand,.primary,h1,h2,strong,form label,.selected button{font-weight:550}.hero h1{letter-spacing:-.055em}.brand{letter-spacing:-.04em}.day{font-weight:500;background:var(--soft)}.panel,dialog,.ghost,form input,textarea,select{background:var(--surface);color:var(--text);border-color:var(--border)}.date,.muted,small,.empty{color:var(--muted)}.item{border-color:var(--border)}.item.selected{background:var(--soft);border-radius:11px;padding-inline:8px}.day.done,.key.done{background:var(--green);color:var(--green-text)}.day.missed,.key.missed{background:var(--red);color:var(--red-text)}.day.today{outline-color:var(--accent)}.notice{background:var(--soft)}progress,.item input,.check input{accent-color:var(--accent)}dialog h2{margin:0 0 12px;font-size:23px}dialog:modal{position:fixed;max-height:calc(100% - 28px);overflow:auto}.hint{font-weight:400}.habit-icon{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:9px;background:var(--soft);color:var(--accent);flex:none}.habit-icon svg{width:20px;height:20px}.habit-heading{display:flex;align-items:center;gap:9px;min-width:0;overflow-wrap:anywhere}.panel .habit-heading{margin:0}.choices{display:flex;gap:7px;flex-wrap:wrap;padding:0;border:0;margin:12px 0}.choices legend{margin-bottom:6px}.choices button{padding:0;border:1px solid var(--border)}.choices button[aria-pressed=true]{border:2px solid var(--accent)}.setting-row{display:flex;gap:12px;align-items:center;justify-content:space-between;margin:14px 0}.setting-row select{font:inherit;border:1px solid var(--border);border-radius:8px;padding:7px}.guide{padding-left:22px}.guide li{margin:9px 0}
+.settings-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}.settings-head h2{margin:0}.icon-button{width:36px;height:36px;font-size:23px;line-height:1}.settings-card{border:1px solid var(--border);border-radius:14px;padding:14px;margin:12px 0}.settings-card legend{padding:0 6px}.theme-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.theme-options button{display:grid;place-items:center;gap:8px;min-height:62px;padding:7px 3px;font-size:13px}.theme-options svg,.setting-link svg{width:20px;height:20px}.theme-options [aria-pressed=true]{border-color:var(--accent);background:var(--soft);color:var(--accent)}.setting-links{padding:0;overflow:hidden}.setting-link{display:flex;align-items:center;gap:11px;width:100%;padding:10px 12px;border:0;border-bottom:1px solid var(--border);background:var(--surface);text-align:left;color:var(--text)}.setting-link[hidden]{display:none}.setting-link:last-child{border-bottom:0}.setting-link:hover,.setting-link:focus-visible{background:var(--soft)}.setting-link .chevron{margin-left:auto;color:var(--muted)}
+body{--action:#bcf778;--action-text:#182512}
+body[data-color=blue]{--action:#a9d8ff;--action-text:#122a41;--accent:#3580c7}
+body[data-color=violet]{--action:#d9c3ff;--action-text:#31204b;--accent:#8d5bc8}
+body[data-color=peach]{--action:#ffc8a5;--action-text:#4b2517;--accent:#bf693d}
+.primary{background:var(--action);color:var(--action-text)}.brand span{color:var(--action)}.swatch{display:inline-block;width:19px;height:19px;border-radius:50%;border:1px solid #0003}.color-options{grid-template-columns:repeat(4,minmax(0,1fr))}.alarm-option{display:flex;gap:8px;align-items:center}.alarm-option input{width:auto;accent-color:var(--accent)}#reminderTitles{padding-left:22px;overflow-wrap:anywhere}
+body{background:var(--custom-bg,var(--bg))}
+.hero,.hero .date{color:var(--background-ink,var(--text))}
+.background-controls{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+.background-controls label{display:flex;align-items:center;gap:8px}
+.background-controls input{width:42px;height:34px;padding:2px;border:1px solid var(--border);border-radius:8px;background:var(--surface);cursor:pointer}
+#versionView{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;border-radius:0;background:var(--custom-bg,var(--bg));color:var(--background-ink,var(--text))}
+.version-layout{min-height:100%;display:grid;grid-template-rows:1fr auto 1fr;padding:20px clamp(16px,5vw,36px);gap:14px}
+.version-top{align-self:start;justify-self:start}
+.version-center{text-align:center}
+.version-center h2{margin:18px 0 2px;font-size:clamp(28px,6vw,42px);letter-spacing:-.04em}
+.version-center p{margin:0}
+.version-bottom{align-self:end;text-align:center;padding-bottom:max(12px,env(safe-area-inset-bottom))}
+.version-bottom p{min-height:3em;max-width:420px;margin:9px auto 0;font-size:14px}
+.version-core{position:relative;display:grid;place-items:center;width:min(82vw,50vh,420px);aspect-ratio:1;margin:auto;isolation:isolate;border-radius:50%;background:radial-gradient(circle,#21334b 0%,#111d36 48%,#10162a 65%,transparent 72%)}
+.core-orbit{position:absolute;inset:5%;border-radius:50%;border:1px solid #8da7cf47;background:conic-gradient(from 25deg,transparent 11%,var(--action) 20%,#829cec 27%,transparent 38%,transparent 60%,#7295ee 78%,transparent 90%);mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2px));animation:core-turn 12s linear infinite}
+.core-orbit.inner{inset:15%;border-color:#aabff577;background:conic-gradient(transparent 8%,#afc4ff 23%,transparent 39%,transparent 61%,var(--action) 74%,transparent 92%);animation-duration:19s;animation-direction:reverse}
+.core-sphere{position:relative;width:55%;aspect-ratio:1;overflow:hidden;border-radius:50%;background:radial-gradient(ellipse at 34% 23%,#f2fcff 0%,#b4d7fa 12%,#779fe1 24%,#3b5ea3 48%,#192e60 68%,#111932 88%);box-shadow:0 0 42px #789eeb7a,inset -12px -16px 24px #0c193e97,inset 2px 2px 9px #dcf4ffae}
+.core-sphere::before{content:'';position:absolute;inset:-12%;border-radius:50%;transform:rotate(-26deg);background:repeating-linear-gradient(169deg,transparent 0 11%,#dbf7ff42 12%,#e0fbff05 15%,transparent 19%),radial-gradient(ellipse at 66% 64%,var(--action),transparent 59%);mix-blend-mode:screen;opacity:.65}
+.core-sphere::after{content:'';position:absolute;inset:0;border-radius:50%;background:radial-gradient(ellipse at 31% 19%,#fff9,transparent 35%),radial-gradient(ellipse at 77% 83%,#11142e8f,transparent 64%)}
+.version-buttons{display:flex;justify-content:center;flex-wrap:wrap;gap:8px}
+.release-list{display:grid;gap:6px;margin:12px 0}
+.release-list button{text-align:left;padding:9px 12px}
+.release-list button[aria-pressed=true]{border-color:var(--accent);background:var(--soft)}
+.device-list{display:grid;gap:8px;margin:12px 0}.device-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px;border:1px solid var(--border);border-radius:10px}.device-row p{margin:0;overflow-wrap:anywhere}.device-row small{display:block}.account-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.account-status:empty{display:none}.account-status{margin:10px 0;color:var(--muted);overflow-wrap:anywhere}#accountServer{width:100%;margin-top:5px;padding:8px;border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--text)}
+@keyframes core-turn{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.core-orbit{animation:none}}
+[hidden]{display:none!important}
+:root[data-compat="0"] .brand,:root[data-compat="0"] .primary,:root[data-compat="0"] h1{font-weight:750}
+:root[data-compat="0"] .panel{border-radius:16px}
+:root[data-compat="0"] .item.selected{background:transparent;padding-inline:0}
+:root[data-compat="1"] .settings-card{border:0;padding:4px 0}
+:root[data-compat="1"] .theme-options button{min-height:36px}
+:root[data-compat="1"] #settings svg{display:none}
+:is([data-compat="4"],[data-compat="5"],[data-compat="6"]) .version-core{background:radial-gradient(circle,#24453b,#101c26 76%);width:min(78vw,48vh,380px)}
+[data-compat="4"] .version-core{width:clamp(110px,29vw,175px)}
+:is([data-compat="4"],[data-compat="5"],[data-compat="6"]) .core-sphere{width:62%;background:radial-gradient(circle at 34% 30%,#fff,var(--action) 19%,#598973 44%,#233846 68%,#0a1a22 91%)}
+:is([data-compat="4"],[data-compat="5"],[data-compat="6"]) .core-sphere::before{display:none}
+</style>
+<div id="tracker" hidden>
+<header><div class="bar"><div class="brand"><span>◈</span> Ритм</div><div class="bar-actions"><button id="settingsButton" class="settings-button" aria-label="Настройки" title="Настройки"></button><button id="add" class="primary">＋ Новая привычка</button></div></div></header>
+<main>
+<section class="hero"><div><div class="date" id="date"></div><h1>Сегодня</h1></div><div class="progress"><div id="count"></div><progress id="progress" max="1" value="0" aria-label="Привычки выполнены"></progress></div></section>
+<div id="notice" class="notice" hidden role="status"></div>
+<div class="layout"><section class="panel"><h2>Привычки</h2><div id="list"></div></section><section class="panel" id="detail"></section></div>
+</main>
+</div>
+<dialog id="editor"><form id="form"><h2 id="formTitle"></h2>
+<label>Название<input name="title" required maxlength="100" placeholder="Например, бегать"></label>
+<fieldset class="choices" id="iconChoices"><legend>Значок привычки</legend></fieldset>
+<label>Описание<textarea name="description" rows="2" maxlength="1000"></textarea></label>
+<label>Чек-лист на день <small class="hint" id="steps-help">Необязательные шаги, которые можно отмечать по отдельности. Когда отмечены все шаги, привычка считается выполненной. Например, для пробежки добавь разминку и бег.</small><textarea name="steps" aria-describedby="steps-help" rows="3" maxlength="1000" placeholder="Разминка&#10;Бег 20 минут"></textarea></label>
+<div class="fields"><label>Дата начала<input name="start" type="date" required></label><label>До (включительно)<input name="end" type="date"></label></div>
+<div class="fields"><label>Раз в сколько дней<input name="interval" type="number" min="1" max="365" value="1" required></label><label>Время напоминания<input name="time" type="time"></label></div>
+<div id="alarmOptions"><label class="alarm-option"><input name="alarm" type="checkbox"> Режим будильника</label>
+<small class="hint">Показывает заметное напоминание на экране в указанное время.</small></div>
+<div class="actions"><button type="button" class="ghost" id="cancel">Отмена</button><button class="primary">Сохранить</button></div>
+</form></dialog>
+<dialog id="settings" aria-labelledby="settingsTitle">
+<div class="settings-head"><h2 id="settingsTitle">Настройки</h2><button class="ghost icon-button" id="closeSettings" type="button" aria-label="Закрыть настройки">×</button></div>
+<fieldset class="settings-card"><legend>Тема</legend><div class="theme-options" id="theme">
+<button type="button" class="ghost" data-mode="system">Системная</button><button type="button" class="ghost" data-mode="light">Светлая</button><button type="button" class="ghost" data-mode="dark">Тёмная</button>
+</div></fieldset>
+<fieldset class="settings-card"><legend>Цвет приложения</legend><div class="theme-options color-options" id="colors"></div></fieldset>
+<fieldset class="settings-card"><legend>Задний фон</legend><div class="background-controls"><label>Свой цвет <input id="backgroundColor" type="color" value="#f3f5ef"></label><button class="ghost" id="resetBackground" type="button">По теме</button></div></fieldset>
+<div class="settings-card setting-links">
+<button type="button" class="setting-link" id="accountLink"><span>Аккаунт и синхронизация</span><span class="chevron" aria-hidden="true">›</span></button>
+<button type="button" class="setting-link" id="securityLink"><span>Безопасность</span><span class="chevron" aria-hidden="true">›</span></button>
+<button type="button" class="setting-link" id="notify"><span>Уведомления</span><span class="chevron" aria-hidden="true">›</span></button>
+<button type="button" class="setting-link" id="alarmAccess" hidden><span>Полноэкранный будильник</span><span class="chevron" aria-hidden="true">›</span></button>
+<button type="button" class="setting-link" id="testAlarm" hidden><span>Проверить будильник</span><span class="chevron" aria-hidden="true">›</span></button>
+<button type="button" class="setting-link" id="help"><span>Как пользоваться</span><span class="chevron" aria-hidden="true">›</span></button>
+<button type="button" class="setting-link" id="versionLink"><span>О версии</span><span id="settingsVersion" class="chevron" aria-hidden="true"></span></button>
+</div></dialog>
+<dialog id="notificationsView" aria-labelledby="notificationsTitle">
+<h2 id="notificationsTitle">Уведомления</h2>
+<div class="settings-card">
+<label class="setting-row">Напоминание о привычке <input id="habitNotifications" type="checkbox"></label>
+<label class="setting-row">Напоминание отметиться <input id="markNotifications" type="checkbox"></label>
+<label class="setting-row" id="markTimeRow">Время отметки <input id="markTime" type="time" required></label>
+<small>Напоминает только о привычках по графику, которые ещё не отмечены.</small>
+<label class="setting-row">Будильник на весь экран <input id="alarmNotifications" type="checkbox"></label>
+</div>
+<div class="account-actions"><button type="button" class="ghost" id="notificationAccess">Системные уведомления</button><button type="button" class="ghost" id="exactAlarmAccess" hidden>Точное время на Android</button></div>
+<div class="actions"><button type="button" class="primary" id="closeNotifications">Готово</button></div>
+</dialog>
+<dialog id="accountView" aria-labelledby="accountTitle">
+<div class="settings-head"><h2 id="accountTitle">Аккаунт</h2><button class="ghost icon-button" id="closeAccount" type="button" aria-label="Закрыть аккаунт">×</button></div>
+<div id="accountSignedOut">
+<label>Сервер синхронизации<input id="accountServer" type="url" placeholder="https://…" autocomplete="url"></label>
+<form id="accountForm">
+<label>Логин<input name="login" required minlength="3" maxlength="48" autocomplete="username"></label>
+<label>Пароль<input name="password" type="password" required minlength="10" maxlength="128" autocomplete="current-password"></label>
+<div class="account-actions"><button class="primary" value="login">Войти</button><button class="ghost" value="register">Создать аккаунт</button></div>
+</form>
+<button class="ghost" type="button" id="googleSignIn">Войти через Google</button>
+</div>
+<div id="accountSignedIn" hidden><p id="accountIdentity"></p><div class="account-actions"><button class="primary" type="button" id="syncNow">Синхронизировать</button><button class="ghost" type="button" id="accountSignOut">Выйти</button></div></div>
+<p id="accountStatus" class="account-status" role="status"></p>
+</dialog>
+<dialog id="securityView" aria-labelledby="securityTitle">
+<div class="settings-head"><h2 id="securityTitle">Безопасность</h2><button class="ghost icon-button" id="closeSecurity" type="button" aria-label="Закрыть безопасность">×</button></div>
+<p id="securityStatus" class="account-status" role="status"></p><div id="deviceList" class="device-list"></div>
+<button class="ghost" type="button" id="loadDevices">Обновить список</button>
+</dialog>
+<dialog id="versionView" aria-labelledby="versionTitle"><div class="version-layout">
+<button id="closeVersion" type="button" class="ghost version-top">‹ Настройки</button>
+<div class="version-center"><div class="version-core" id="versionCore" aria-hidden="true"><div class="core-orbit"></div><div class="core-orbit inner"></div><div class="core-sphere"></div></div><h2 id="versionTitle">Версия</h2><p id="installedVersion"></p></div>
+<div class="version-bottom"><div class="version-buttons"><button id="checkVersion" type="button" class="primary">Проверить версию</button><button id="chooseVersion" type="button" class="ghost" hidden>Выбрать версию</button></div><p id="versionStatus" role="status"></p></div>
+</div></dialog>
+<dialog id="versionArchive" aria-labelledby="archiveTitle"><h2 id="archiveTitle">Версии «Ритма»</h2>
+<p class="muted">Выберите выпуск, чтобы переключить интерфейс и доступные функции. Чтобы вернуться, выберите текущую версию. Привычки сохраняются.</p>
+<div class="release-list" id="releaseList"></div>
+<div class="actions"><button id="closeArchive" class="ghost" type="button">Назад</button></div></dialog>
+<dialog id="reminder" aria-labelledby="reminderTitle"><h2 id="reminderTitle">Время для привычки</h2><ul id="reminderTitles"></ul><div class="actions"><button id="closeReminder" type="button" class="primary">Понятно</button></div>
+</dialog>
+<dialog id="welcome" aria-labelledby="welcomeTitle"><h2 id="welcomeTitle">Добро пожаловать в «Ритм»</h2>
+<ol class="guide"><li>Создай привычку, например «Бег», и укажи расписание и время напоминания.</li><li>Отметь привычку после выполнения. Если добавишь шаги, их можно отмечать по одному.</li><li>Открой привычку, чтобы увидеть календарь. Зелёный квадрат означает выполнение, красный — пропущенный день.</li></ol>
+<div class="actions"><button type="button" class="primary" id="closeWelcome">Понятно</button></div></dialog>
+<script src="cloud.js"></script>
+<script src="app.js"></script>
+</html>

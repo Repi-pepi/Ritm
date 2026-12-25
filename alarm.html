@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; media-src 'self' file:">
+<title>Ритм · Будильник</title>
+<style>
+  *{box-sizing:border-box}
+  body{--base:#bcf778;--ink:#172317;min-height:100vh;min-height:100dvh;margin:0;display:grid;place-items:center;padding:24px;color:var(--ink);background:radial-gradient(ellipse at 50% 25%,#ffffff45,transparent 58%),var(--base);font:16px system-ui,sans-serif}
+  main{text-align:center;width:min(760px,100%);overflow-wrap:anywhere}
+  .clock{display:grid;place-items:center;margin:0 auto 24px;width:62px;height:62px;border:1px solid currentColor;border-radius:20px}
+  .clock svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round}
+  h1{font-size:clamp(34px,8vw,82px);font-weight:550;letter-spacing:-.05em;line-height:1.05;margin:0}
+  time{display:block;font-size:clamp(21px,5vw,36px);font-variant-numeric:tabular-nums;margin:16px 0 34px}
+  button{font:inherit;font-weight:650;min-width:152px;min-height:52px;padding:12px 24px;border:1px solid currentColor;border-radius:16px;background:#ffffff25;color:inherit;cursor:pointer}
+  button:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+</style>
+<main>
+  <div class="clock" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="7"/><path d="M12 9v4l3 2M4 6l3-3m13 3-3-3"/></svg></div>
+  <h1 id="habitName"></h1>
+  <time id="habitTime"></time>
+  <button type="button" id="remember" autofocus>Помню</button>
+  <audio id="melody" src="alarm.wav" loop></audio>
+</main>
+<script src="alarm.js"></script>
+</html>
